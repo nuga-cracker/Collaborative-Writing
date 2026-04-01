@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>릴레이 노트 (Relay Note)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+    <style>
+        body { font-family: 'Pretendard', sans-serif; }
+        .serif { font-family: 'Nanum Myeongjo', serif; }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-900 min-h-screen">
+
+    <header class="max-w-2xl mx-auto pt-16 pb-12 text-center">
+        <h1 class="text-4xl font-light tracking-tight mb-4">Relay Note</h1>
+        <div class="inline-block px-4 py-1 bg-stone-200 rounded-full text-sm text-stone-600">
+            오늘의 글감: <span id="today-topic" class="font-medium text-stone-800 underline decoration-stone-300">낯선 불빛</span>
+        </div>
+    </header>
+
+    <main class="max-w-2xl mx-auto px-4 pb-24">
+        <div id="story-container" class="bg-white p-8 md:p-12 shadow-sm rounded-sm mb-8 leading-relaxed text-lg serif space-y-4 min-h-[300px]">
+            <p class="text-stone-400 italic">이야기의 첫 문장을 기다리고 있습니다...</p>
+        </div>
+
+        <div class="bg-white p-6 shadow-sm rounded-sm border-t-2 border-stone-800">
+            <form id="relay-form">
+                <textarea 
+                    id="sentence-input"
+                    class="w-full p-4 border-none focus:ring-0 outline-none resize-none text-lg serif" 
+                    rows="3" 
+                    placeholder="다음 문장을 이어주세요 (최대 200자)"
+                    maxlength="200"
+                ></textarea>
+                <div class="flex justify-between items-center mt-4">
+                    <span id="char-count" class="text-xs text-stone-400 font-mono">0 / 200</span>
+                    <button 
+                        type="submit"
+                        class="bg-stone-800 text-white px-8 py-2 rounded-sm hover:bg-stone-700 transition-colors duration-200"
+                    >
+                        문장 올리기
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
